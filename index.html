@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meridian Studio — Digital Product &amp; Editorial Engineering</title>
+    <meta
+      name="description"
+      content="Meridian Studio designs and engineers quiet, durable digital products, editorial design systems, and high-performance static websites."
+    />
+    <meta name="theme-color" content="#f6f3ed" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://4kawaiininja.github.io/meridian-studio/" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Meridian Studio" />
+    <meta property="og:title" content="Meridian Studio — Digital Product &amp; Editorial Engineering" />
+    <meta
+      property="og:description"
+      content="Independent design and engineering studio crafting fast, accessible, zero-bloat web experiences."
+    />
+    <meta property="og:url" content="https://4kawaiininja.github.io/meridian-studio/" />
+    <meta
+      property="og:image"
+      content="https://4kawaiininja.github.io/meridian-studio/assets/images/hero-studio.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Meridian Studio — Digital Product &amp; Editorial Engineering" />
+    <meta
+      name="twitter:description"
+      content="Independent design and engineering studio crafting fast, accessible, zero-bloat web experiences."
+    />
+    <meta
+      name="twitter:image"
+      content="https://4kawaiininja.github.io/meridian-studio/assets/images/hero-studio.jpg"
+    />
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent Theme Flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("meridian-theme");
+          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute(
+            "data-theme",
+            saved === "dark" || saved === "light" ? saved : prefersDark ? "dark" : "light"
+          );
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Meridian Studio",
+        "url": "https://4kawaiininja.github.io/meridian-studio/",
+        "description": "Independent digital product and editorial engineering studio.",
+        "sameAs": ["https://github.com/4kawaiininja/meridian-studio"]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Meridian Studio home">
+          <svg
+            class="brand-mark"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="2" />
+            <line
+              x1="16"
+              y1="2"
+              x2="16"
+              y2="30"
+              stroke="var(--accent)"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <circle cx="16" cy="16" r="2.75" fill="currentColor" />
+          </svg>
+          <span class="brand-wordmark">Meridian</span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Primary navigation">
+          <a class="nav-link" href="#work">Work</a>
+          <a class="nav-link" href="#principles">Principles</a>
+          <a class="nav-link" href="#capabilities">Capabilities</a>
+          <a class="nav-link" href="#process">Process</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            data-theme-toggle
+            aria-label="Switch color theme"
+          >
+            <svg
+              class="theme-icon-light"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg
+              class="theme-icon-dark"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+
+          <a class="btn btn--primary" href="#contact" id="header-cta-btn">Start a project</a>
+
+          <button
+            type="button"
+            class="icon-btn menu-toggle"
+            id="menu-toggle-btn"
+            aria-label="Open navigation menu"
+            aria-controls="mobile-drawer"
+            aria-expanded="false"
+          >
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="4" y1="8" x2="20" y2="8" />
+              <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <div class="mobile-drawer__backdrop" id="mobile-drawer-backdrop"></div>
+      <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="Navigation menu">
+        <div class="mobile-drawer__top">
+          <span class="brand-wordmark">Meridian</span>
+          <button
+            type="button"
+            class="icon-btn"
+            id="menu-close-btn"
+            aria-label="Close navigation menu"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <nav aria-label="Mobile navigation">
+          <ul class="mobile-nav-list">
+            <li><a class="mobile-nav-link" href="#work">Work <span>01</span></a></li>
+            <li><a class="mobile-nav-link" href="#principles">Principles <span>02</span></a></li>
+            <li><a class="mobile-nav-link" href="#capabilities">Capabilities <span>03</span></a></li>
+            <li><a class="mobile-nav-link" href="#process">Process <span>04</span></a></li>
+            <li><a class="mobile-nav-link" href="#contact">Contact <span>05</span></a></li>
+          </ul>
+        </nav>
+        <div class="mobile-drawer__footer">
+          <a
+            class="btn btn--secondary"
+            href="https://github.com/4kawaiininja/meridian-studio"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View Source on GitHub
+          </a>
+          <p class="form-note">Static editorial demo hosted on GitHub Pages.</p>
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section class="hero" id="top">
+        <div class="container">
+          <div class="hero-top">
+            <div>
+              <p class="hero-kicker">Independent Design &amp; Engineering · Est. 2026</p>
+              <h1 class="hero-title">
+                Quiet digital work built to <em>last</em>.
+              </h1>
+            </div>
+            <div class="hero-aside">
+              <p class="hero-summary">
+                Meridian partners with product teams, cultural institutions, and
+                founders to craft fast, accessible websites and resilient design
+                systems—without unnecessary bloat.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn--primary" href="#work" id="hero-work-btn">
+                  Explore selected work
+                  <svg
+                    class="arrow-right"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </a>
+                <a
+                  class="btn btn--ghost"
+                  href="https://github.com/4kawaiininja/meridian-studio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="hero-github-link"
+                >
+                  Read documentation
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <figure class="reveal is-visible">
+            <div class="hero-media-frame">
+              <img
+                src="assets/images/hero-studio.jpg"
+                alt="Sunlit minimalist studio desk with a travertine stone table, matte black anodized aluminum object, open linen sketchbook, and stoneware ceramic vessel"
+                width="1344"
+                height="756"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="hero-caption-bar">
+              <span>FIG 00 — Studio study in daylight, anodized aluminum &amp; travertine</span>
+              <span>Zero-dependency static build · HTML5 / CSS3 / Vanilla JS</span>
+            </figcaption>
+          </figure>
+
+          <dl class="hero-metrics reveal">
+            <div>
+              <dt class="metric-label">Runtime dependencies</dt>
+              <dd class="metric-value">0</dd>
+            </div>
+            <div>
+              <dt class="metric-label">Accessibility target</dt>
+              <dd class="metric-value">WCAG AA</dd>
+            </div>
+            <div>
+              <dt class="metric-label">Theme modes</dt>
+              <dd class="metric-value">Paper / Obsidian</dd>
+            </div>
+            <div>
+              <dt class="metric-label">Deployment pipeline</dt>
+              <dd class="metric-value">GitHub Pages</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Selected Work -->
+      <section class="section" id="work" aria-labelledby="work-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-index">01</span> Selected Work</p>
+              <h2 class="section-title" id="work-heading">
+                Systems, sites &amp; <em>monographs</em>
+              </h2>
+            </div>
+            <p class="section-lead">
+              A curated index of recent engagements spanning hardware launches,
+              architectural archives, print identity systems, and performance-critical
+              web documentation. Select any study to inspect the full brief.
+            </p>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-tabs" role="group" aria-label="Filter projects by discipline">
+              <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">
+                All
+              </button>
+              <button type="button" class="filter-tab" data-filter="product" aria-pressed="false">
+                Product
+              </button>
+              <button type="button" class="filter-tab" data-filter="architecture" aria-pressed="false">
+                Architecture
+              </button>
+              <button type="button" class="filter-tab" data-filter="identity" aria-pressed="false">
+                Identity
+              </button>
+              <button type="button" class="filter-tab" data-filter="web" aria-pressed="false">
+                Web
+              </button>
+            </div>
+            <p class="filter-count" id="filter-count" aria-live="polite">
+              Showing 4 of 4 studies
+            </p>
+          </div>
+
+          <div class="work-grid" id="work-grid"></div>
+        </div>
+      </section>
+
+      <!-- Principles -->
+      <section class="section" id="principles" aria-labelledby="principles-heading">
+        <div class="container">
+          <div class="principles-layout">
+            <div class="principles-sticky reveal">
+              <p class="eyebrow"><span class="eyebrow-index">02</span> Principles</p>
+              <h2 class="section-title" id="principles-heading">
+                Craft grounded in <em>restraint</em>
+              </h2>
+              <p class="section-lead" style="margin-top: var(--space-4);">
+                Software ages quickly when it chases novelty. We lean on durable
+                fundamentals—clear hierarchy, open standards, and transparent
+                documentation—so every release remains calm to use and simple to own.
+              </p>
+            </div>
+
+            <ol class="principles-list">
+              <li class="principle-item reveal">
+                <span class="principle-num">01</span>
+                <div>
+                  <h3 class="principle-heading">Clarity before ornament</h3>
+                  <p class="principle-copy">
+                    Every line, rule, and margin earns its space. We remove visual
+                    noise until the primary narrative reads effortlessly on both
+                    pocket screens and studio monitors.
+                  </p>
+                </div>
+              </li>
+              <li class="principle-item reveal">
+                <span class="principle-num">02</span>
+                <div>
+                  <h3 class="principle-heading">Speed as a design material</h3>
+                  <p class="principle-copy">
+                    Responsiveness shapes perception of quality. By shipping lean
+                    semantic HTML, progressive CSS, and optimized imagery, pages
+                    settle immediately across global networks.
+                  </p>
+                </div>
+              </li>
+              <li class="principle-item reveal">
+                <span class="principle-num">03</span>
+                <div>
+                  <h3 class="principle-heading">Accessible by default</h3>
+                  <p class="principle-copy">
+                    Keyboard navigation, reduced-motion respect, semantic landmarks,
+                    and disciplined color contrast are built into the foundation—never
+                    bolted on after launch.
+                  </p>
+                </div>
+              </li>
+              <li class="principle-item reveal">
+                <span class="principle-num">04</span>
+                <div>
+                  <h3 class="principle-heading">Documentation is the product</h3>
+                  <p class="principle-copy">
+                    Clean architecture only stays clean when future contributors
+                    understand it. Every repository leaves our studio with thorough
+                    guides, contribution standards, and automated checks.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Capabilities -->
+      <section class="section" id="capabilities" aria-labelledby="capabilities-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-index">03</span> Capabilities</p>
+              <h2 class="section-title" id="capabilities-heading">
+                Focused expertise across the <em>full arc</em>
+              </h2>
+            </div>
+            <p class="section-lead">
+              Select a discipline to explore typical pacing and concrete deliverables
+              included in every studio engagement.
+            </p>
+          </div>
+
+          <div class="capabilities-shell reveal">
+            <div
+              class="cap-tablist"
+              id="cap-tablist"
+              role="tablist"
+              aria-label="Studio capabilities"
+              aria-orientation="vertical"
+            ></div>
+
+            <div
+              class="cap-panel"
+              id="cap-panel"
+              role="tabpanel"
+              tabindex="0"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Process -->
+      <section class="section" id="process" aria-labelledby="process-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-index">04</span> Process</p>
+              <h2 class="section-title" id="process-heading">
+                Predictable, transparent <em>momentum</em>
+              </h2>
+            </div>
+            <p class="section-lead">
+              Four deliberate stages keep strategy, visual craft, and engineering
+              tightly coupled from first brief through automated public deployment.
+            </p>
+          </div>
+
+          <ol class="process-grid">
+            <li class="process-step reveal">
+              <span class="process-phase">Phase 01 · Frame</span>
+              <h3 class="process-title">Align &amp; Audit</h3>
+              <p class="process-copy">
+                Map goals, audiences, technical constraints, and existing assets into
+                a crisp written brief and measurable launch criteria.
+              </p>
+            </li>
+            <li class="process-step reveal">
+              <span class="process-phase">Phase 02 · Shape</span>
+              <h3 class="process-title">Design System</h3>
+              <p class="process-copy">
+                Establish typography, warm light/dark tokens, responsive layout
+                rhythm, and core interactive patterns before full build-out.
+              </p>
+            </li>
+            <li class="process-step reveal">
+              <span class="process-phase">Phase 03 · Build</span>
+              <h3 class="process-title">Engineer &amp; Test</h3>
+              <p class="process-copy">
+                Implement clean semantic code, progressive interactions, SEO
+                metadata, accessibility verification, and browser QA checks.
+              </p>
+            </li>
+            <li class="process-step reveal">
+              <span class="process-phase">Phase 04 · Ship</span>
+              <h3 class="process-title">Document &amp; Deploy</h3>
+              <p class="process-copy">
+                Publish complete documentation, enable CI validation, and wire
+                automated GitHub Pages deployment for effortless future updates.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="section quote-section" aria-label="Client perspectives">
+        <div class="container">
+          <div class="quote-shell reveal">
+            <blockquote class="quote-block">
+              <p class="quote-text" id="quote-text">
+                “Meridian brought rare calm to a complex launch. Every detail—from
+                typography to documentation—felt deliberate, fast, and built to
+                outlast trends.”
+              </p>
+              <footer class="quote-attribution">
+                <span class="quote-author" id="quote-author">Elena Rostova</span>
+                <span class="quote-role" id="quote-role">Head of Product, Solaris Acoustics</span>
+              </footer>
+            </blockquote>
+
+            <div class="quote-controls">
+              <div class="quote-arrows">
+                <button
+                  type="button"
+                  class="icon-btn"
+                  id="quote-prev-btn"
+                  aria-label="Previous testimonial"
+                >
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M19 12H5" />
+                    <path d="m12 19-7-7 7-7" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  id="quote-next-btn"
+                  aria-label="Next testimonial"
+                >
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+              <div class="quote-dots" id="quote-dots" role="group" aria-label="Choose testimonial"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="section" id="contact" aria-labelledby="contact-heading">
+        <div class="container">
+          <div class="contact-layout">
+            <div class="contact-details reveal">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-index">05</span> Contact</p>
+                <h2 class="section-title" id="contact-heading">
+                  Let’s build something <em>considered</em>
+                </h2>
+                <p class="section-lead" style="margin-top: var(--space-4);">
+                  Have a product launch, redesign, or documentation system in mind?
+                  Send a brief note—or explore the open-source template repository
+                  directly on GitHub.
+                </p>
+              </div>
+
+              <div class="contact-email-box">
+                <span class="contact-label">Direct correspondence (demo address)</span>
+                <div class="contact-email-row">
+                  <a
+                    class="contact-email-link"
+                    href="mailto:hello@meridian-studio.example"
+                  >
+                    hello@meridian-studio.example
+                  </a>
+                  <button
+                    type="button"
+                    class="btn btn--secondary"
+                    id="copy-email-btn"
+                  >
+                    Copy email
+                  </button>
+                </div>
+              </div>
+
+              <div class="studio-meta-grid">
+                <div class="studio-meta-item">
+                  <span class="contact-label">Availability</span>
+                  <p>Booking Q1–Q2 2027 engagements worldwide.</p>
+                </div>
+                <div class="studio-meta-item">
+                  <span class="contact-label">Studio Clock</span>
+                  <p id="studio-clock">— UTC</p>
+                </div>
+                <div class="studio-meta-item">
+                  <span class="contact-label">Repository</span>
+                  <p>
+                    <a
+                      href="https://github.com/4kawaiininja/meridian-studio"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style="text-decoration: underline; text-underline-offset: 3px;"
+                    >
+                      4kawaiininja/meridian-studio
+                    </a>
+                  </p>
+                </div>
+                <div class="studio-meta-item">
+                  <span class="contact-label">License</span>
+                  <p>Open-source MIT starter template.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="reveal">
+              <form class="inquiry-form" id="inquiry-form" novalidate>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="inquiry-name">Name</label>
+                    <input
+                      class="input"
+                      type="text"
+                      id="inquiry-name"
+                      name="name"
+                      placeholder="Alex Mercer"
+                      autocomplete="name"
+                      aria-describedby="error-name"
+                      required
+                    />
+                    <span class="field-error" id="error-name" role="alert"></span>
+                  </div>
+                  <div class="field">
+                    <label for="inquiry-email">Email</label>
+                    <input
+                      class="input"
+                      type="email"
+                      id="inquiry-email"
+                      name="email"
+                      placeholder="alex@company.com"
+                      autocomplete="email"
+                      aria-describedby="error-email"
+                      required
+                    />
+                    <span class="field-error" id="error-email" role="alert"></span>
+                  </div>
+                </div>
+
+                <fieldset class="field" style="border: 0; padding: 0; margin: 0;">
+                  <legend style="font-size: var(--text-sm); font-weight: 500; margin-bottom: 0.45rem;">
+                    Areas of focus
+                  </legend>
+                  <div class="topic-chips">
+                    <label class="topic-chip">
+                      <input type="checkbox" name="topic" value="Brand & Identity" />
+                      <span>Brand &amp; Identity</span>
+                    </label>
+                    <label class="topic-chip">
+                      <input type="checkbox" name="topic" value="Design System" />
+                      <span>Design System</span>
+                    </label>
+                    <label class="topic-chip">
+                      <input type="checkbox" name="topic" value="Static Web Build" checked />
+                      <span>Static Web Build</span>
+                    </label>
+                    <label class="topic-chip">
+                      <input type="checkbox" name="topic" value="Documentation" />
+                      <span>Documentation</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="field">
+                  <div class="field-label-row">
+                    <label for="inquiry-message">Project overview</label>
+                    <span class="field-counter" id="message-counter">0 / 600</span>
+                  </div>
+                  <textarea
+                    class="textarea"
+                    id="inquiry-message"
+                    name="message"
+                    maxlength="600"
+                    placeholder="Share a quick outline of your goals, timeline, and links..."
+                    aria-describedby="error-message"
+                    required
+                  ></textarea>
+                  <span class="field-error" id="error-message" role="alert"></span>
+                </div>
+
+                <div class="form-footer">
+                  <span class="form-note">
+                    Client-side demo form — no data is sent to a third-party server.
+                  </span>
+                  <button type="submit" class="btn btn--primary" id="inquiry-submit-btn">
+                    Prepare inquiry
+                  </button>
+                </div>
+              </form>
+
+              <div
+                class="form-success"
+                id="form-success"
+                hidden
+                tabindex="-1"
+                aria-live="polite"
+              >
+                <h3>Brief validated &amp; ready.</h3>
+                <p>
+                  Because this is a zero-backend static site, nothing was transmitted
+                  automatically. You can open a prefilled draft in your email client
+                  or wire a provider such as Formspree or Basin (documented in
+                  <code>docs/CUSTOMIZATION.md</code>).
+                </p>
+                <div class="form-success-actions">
+                  <a class="btn btn--primary" id="form-mailto-btn" href="mailto:hello@meridian-studio.example">
+                    Open in email client
+                  </a>
+                  <button type="button" class="btn btn--secondary" id="form-reset-btn">
+                    Write another note
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <a class="brand" href="#top">
+              <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="2" />
+                <line x1="16" y1="2" x2="16" y2="30" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
+                <circle cx="16" cy="16" r="2.75" fill="currentColor" />
+              </svg>
+              <span class="brand-wordmark">Meridian</span>
+            </a>
+            <p class="footer-tagline">
+              A high-craft, zero-dependency static studio website engineered for
+              speed, accessibility, and automated GitHub Pages deployment.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">Navigation</h3>
+            <ul class="footer-links">
+              <li><a href="#work">Selected Work</a></li>
+              <li><a href="#principles">Principles</a></li>
+              <li><a href="#capabilities">Capabilities</a></li>
+              <li><a href="#process">Process</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">Documentation</h3>
+            <ul class="footer-links">
+              <li>
+                <a href="https://github.com/4kawaiininja/meridian-studio#readme" target="_blank" rel="noopener noreferrer">
+                  README Overview
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/4kawaiininja/meridian-studio/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">
+                  Architecture
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/4kawaiininja/meridian-studio/blob/main/docs/CUSTOMIZATION.md" target="_blank" rel="noopener noreferrer">
+                  Customization
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/4kawaiininja/meridian-studio/blob/main/docs/DEPLOYMENT.md" target="_blank" rel="noopener noreferrer">
+                  Deployment
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">Repository</h3>
+            <ul class="footer-links">
+              <li>
+                <a href="https://github.com/4kawaiininja/meridian-studio" target="_blank" rel="noopener noreferrer">
+                  Source Code
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/4kawaiininja/meridian-studio/issues" target="_blank" rel="noopener noreferrer">
+                  Issues
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/4kawaiininja/meridian-studio/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">
+                  Contributing
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/4kawaiininja/meridian-studio/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">
+                  MIT License
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; <span id="current-year">2026</span> Meridian Studio · Released under MIT License</span>
+          <span>Hosted publicly via GitHub Pages</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Case Study Modal -->
+    <div
+      class="modal"
+      id="project-modal"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-project-title"
+    >
+      <div class="modal__backdrop" id="modal-backdrop"></div>
+      <div class="modal__dialog">
+        <div class="modal__header">
+          <span class="modal__kicker" id="modal-kicker">Case Study</span>
+          <button
+            type="button"
+            class="icon-btn"
+            id="modal-close-btn"
+            aria-label="Close case study dialog"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal__body">
+          <div id="modal-content" style="display: flex; flex-direction: column; gap: var(--space-6);"></div>
+          <div class="modal__footer">
+            <button type="button" class="btn btn--secondary" id="modal-prev-btn">
+              &larr; Previous study
+            </button>
+            <button type="button" class="btn btn--secondary" id="modal-next-btn">
+              Next study &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/data.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>

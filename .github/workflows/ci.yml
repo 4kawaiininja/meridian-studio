@@ -1,0 +1,98 @@
+name: CI Validation
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate static assets & syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check js/data.js
+          node --check js/app.js
+
+      - name: Validate required files, JSON, XML & local asset references
+        run: |
+          python3 - <<'EOF'
+          import json
+          import os
+          import re
+          import sys
+          import xml.etree.ElementTree as ET
+
+          required = [
+              "index.html",
+              "404.html",
+              "css/tokens.css",
+              "css/styles.css",
+              "js/data.js",
+              "js/app.js",
+              "assets/favicon.svg",
+              "robots.txt",
+              "sitemap.xml",
+              "site.webmanifest",
+              "README.md",
+              "LICENSE",
+              "CONTRIBUTING.md",
+              "CHANGELOG.md",
+              ".nojekyll",
+          ]
+          missing = [path for path in required if not os.path.exists(path)]
+          if missing:
+              sys.exit(f"Missing required files: {missing}")
+
+          # Validate JSON manifest
+          with open("site.webmanifest", encoding="utf-8") as fh:
+              json.load(fh)
+
+          # Validate XML sitemap
+          ET.parse("sitemap.xml")
+
+          # Check single <h1> and local asset references in HTML files
+          pattern = re.compile(r'(?:src|href)="([^"]+)"')
+          errors = []
+          for html_file in ("index.html", "404.html"):
+              with open(html_file, encoding="utf-8") as fh:
+                  content = fh.read()
+
+              h1_count = len(re.findall(r"<h1\b", content, flags=re.IGNORECASE))
+              if h1_count != 1:
+                  errors.append(f"{html_file}: expected 1 <h1>, found {h1_count}")
+
+              for ref in pattern.findall(content):
+                  if ref.startswith(("http://", "https://", "mailto:", "tel:", "#", "./")):
+                      continue
+                  clean = ref.split("#", 1)[0].split("?", 1)[0]
+                  if clean and not os.path.exists(clean):
+                      errors.append(f"{html_file}: broken local reference '{ref}'")
+
+          # Check image references inside js/data.js
+          with open("js/data.js", encoding="utf-8") as fh:
+              data_js = fh.read()
+          for img in re.findall(r'image:\s*"([^"]+)"', data_js):
+              if not os.path.exists(img):
+                  errors.append(f"js/data.js: missing image '{img}'")
+
+          if errors:
+              sys.exit("\n".join(errors))
+
+          print("All static validation checks passed.")
+          EOF

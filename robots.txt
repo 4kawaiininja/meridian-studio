@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://4kawaiininja.github.io/meridian-studio/sitemap.xml
