@@ -1,28 +1,27 @@
 # Deployment Guide
 
-Meridian Studio deploys automatically to **GitHub Pages** via GitHub Actions—no manual builds or extra branches required.
+Meridian Studio is deployed publicly on **GitHub Pages** directly from the `main` branch (`/`) with HTTPS enforced—no build step required.
 
 ## Live URL
 
 - **Production:** `https://4kawaiininja.github.io/meridian-studio/`
-- **Workflow:** [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml)
+- **Active Source:** `main` branch, root directory (`/`) with `.nojekyll`
+- **Optional Workflow:** [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml)
 
-## How Automated Deployment Works
+## How Deployment Works
 
-1. Any push to `main` (or manual run via **Actions → Deploy to GitHub Pages → Run workflow**) starts the workflow.
-2. GitHub checks out the repository, configures Pages metadata, and uploads the static files as a Pages artifact.
-3. `actions/deploy-pages` publishes the artifact to GitHub's global CDN with automatic HTTPS.
-
-The `.nojekyll` file at the repository root ensures GitHub Pages serves all folders and assets verbatim without Jekyll preprocessing.
+1. Any push to `main` automatically triggers GitHub Pages to publish the committed static files verbatim to GitHub's global CDN.
+2. The `.nojekyll` file at the repository root skips Jekyll processing so all folders and assets are served as-is.
+3. Optional GitHub Actions workflows (`.github/workflows/ci.yml` and `.github/workflows/deploy-pages.yml`) are included if you prefer Actions-based CI/CD once GitHub Actions is enabled on your account.
 
 ## Deploying From a Fork
 
 If you fork this repository under your own account:
 
 1. Open **Settings → Pages** in your forked repository.
-2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+2. Under **Build and deployment → Source**, choose **Deploy from a branch** → `main` / `/ (root)` (or **GitHub Actions** if Actions is active on your account).
 3. Update canonical/OG/sitemap URLs to `https://<your-username>.github.io/<repo-name>/`.
-4. Push to `main` (or trigger **Actions → Deploy to GitHub Pages → Run workflow**).
+4. Push to `main`.
 
 ## Connecting a Custom Domain
 

@@ -3,8 +3,7 @@
 A high-craft, zero-dependency static studio website engineered with semantic HTML5, modular CSS design tokens, and progressive vanilla JavaScript—deployed publicly with GitHub Actions and GitHub Pages.
 
 [![Live Site](https://img.shields.io/badge/Live%20Site-GitHub%20Pages-b84427?style=flat-square)](https://4kawaiininja.github.io/meridian-studio/)
-[![Deploy to GitHub Pages](https://github.com/4kawaiininja/meridian-studio/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/4kawaiininja/meridian-studio/actions/workflows/deploy-pages.yml)
-[![CI Validation](https://github.com/4kawaiininja/meridian-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/4kawaiininja/meridian-studio/actions/workflows/ci.yml)
+[![Hosting](https://img.shields.io/badge/Deploy-main%20branch%20(Pages)-2c6244?style=flat-square)](#deployment)
 [![License: MIT](https://img.shields.io/badge/License-MIT-181614?style=flat-square)](LICENSE)
 [![Dependencies](https://img.shields.io/badge/Runtime%20Dependencies-0-2c6244?style=flat-square)](#architecture)
 
@@ -115,10 +114,10 @@ Then open `http://localhost:8080` in your browser.
 
 ## Deployment
 
-Every push to `main` triggers [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml), which uploads the repository contents as a static artifact and publishes directly to GitHub Pages.
+The site publishes publicly to **GitHub Pages** directly from the `main` branch (`/`) with HTTPS enforced and `.nojekyll` enabled—every push to `main` goes live automatically with no build step required.
 
 - Public site: `https://4kawaiininja.github.io/meridian-studio/`
-- Manual deploy: Run **Actions → Deploy to GitHub Pages → Run workflow**
+- Optional CI/CD workflows: `.github/workflows/ci.yml` and `.github/workflows/deploy-pages.yml` are included if you choose to enable Actions-based checks and deployment later.
 
 See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for custom domain configuration and fork instructions.
 
